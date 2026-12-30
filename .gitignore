@@ -1,0 +1,43 @@
+# Data source (download separately, see README)
+*.csv
+!data_manifest.csv
+
+# Archives
+*.zip
+*.tar
+*.gz
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+*checkpoint.ipynb
+
+# IDE / editor
+.theia/
+.vscode/
+.idea/
+*.swp
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+.pytest_cache/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Course material — not the author's own work
+Assignment01/Module*/
+Assignment02/Module*/
+
+# OCR scratch directories
+**/_m*_ocr/
+**/archive/
+
+# Reference PDFs (third-party papers, long filenames)
+**/Reference/

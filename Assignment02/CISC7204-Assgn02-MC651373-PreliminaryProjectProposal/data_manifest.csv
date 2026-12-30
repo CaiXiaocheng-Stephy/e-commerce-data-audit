@@ -1,0 +1,6 @@
+file,rows,sha256,source_url
+ecommerce_sales_customer_analytics_150k.csv,138116,47BC12CAAF1974C8A550BB2963E61C431B124265FA3B6B190C5B1C9C75B4BB10,https://www.kaggle.com/datasets/datascikhan/e-commerce-sales-and-customer-analytics?select=ecommerce_sales_customer_analytics_150k.csv
+customer_master.csv,25000,843C67105A527018026C6C797D75DBB184769A2E1C970796EF88D3C781678C6B,https://www.kaggle.com/datasets/datascikhan/e-commerce-sales-and-customer-analytics?select=customer_master.csv
+order_items.csv,397569,D52CF0277027BC1019EF808BDB1B53ABB5C77F056C3266A6AC41BE3D94DC7792,https://www.kaggle.com/datasets/datascikhan/e-commerce-sales-and-customer-analytics?select=order_items.csv
+product_catalog.csv,1175,346271B8C38C1F40FF6173497980D9842BE232C32B2D07DB2B89BCCC000F8F2D,https://www.kaggle.com/datasets/datascikhan/e-commerce-sales-and-customer-analytics?select=product_catalog.csv
+dataset_statistics.csv,1,D546C85A4C9A3F36903F3848FECE6740458BC4A591DF7E588B7165DFE97B48FC,https://www.kaggle.com/datasets/datascikhan/e-commerce-sales-and-customer-analytics?select=dataset_statistics.csv

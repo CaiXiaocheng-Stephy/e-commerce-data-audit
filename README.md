@@ -1,0 +1,125 @@
+# E-Commerce Sales Analytics — Coursework & Data Audit
+
+Analysis of a public e-commerce transaction dataset, originally produced for **CISC7204** (Data Science coursework) and later extended into an independent data-usability audit.
+
+> **Note on provenance.** This repository contains two things: the original coursework deliverables (assignments 01–02, completed with a second group member) and, in a separate branch of work, an independent audit of the same dataset. The coursework and the audit reach different conclusions — see [Why an audit](#why-an-audit) below.
+
+---
+
+## Dataset
+
+**E-Commerce Sales and Customer Analytics** — published by Shair Khan on Kaggle, released under CC0 (public domain).
+
+- Dataset page: <https://www.kaggle.com/datasets/datascikhan/e-commerce-sales-and-customer-analytics>
+- Coverage: 1 January 2021 – 31 December 2025, global
+- Licence: CC0 1.0 (Public Domain)
+
+### Files
+
+| File | Rows | Role |
+|---|---:|---|
+| `ecommerce_sales_customer_analytics_150k.csv` | 138,116 | Primary order-level table |
+| `customer_master.csv` | 25,000 | Customer key and profile |
+| `order_items.csv` | 397,569 | Order-item level breakdown |
+| `product_catalog.csv` | 1,175 | Product key and attributes |
+| `dataset_statistics.csv` | 1 | Published summary |
+
+**The CSVs are not committed to this repository** (≈ 88 MB total). Download them from the Kaggle page above and place all five files in `data/`. Exact checksums are recorded in [`data_manifest.csv`](Assignment02/CISC7204-Assgn02-MC651373-PreliminaryProjectProposal/data_manifest.csv); the assignment notebook verifies them before loading and stops if they do not match.
+
+### Quick download
+
+```bash
+# Requires a Kaggle API token at ~/.kaggle/kaggle.json
+kaggle datasets download -d datascikhan/e-commerce-sales-and-customer-analytics -p data/ --unzip
+```
+
+---
+
+## Repository contents
+
+```
+Assignment01/     EDA, reconciliation and descriptive analysis
+Assignment02/     RFM segmentation and repeat-purchase prediction
+```
+
+Each folder contains an executed notebook, the written proposal, and a `requirements.txt`.
+
+### Assignment 01 — Descriptive analysis
+
+**Question.** How are customer characteristics and purchasing behaviour associated with sales performance?
+
+The notebook is deliberately associational. It establishes data scope first: five KPIs are defined (all orders / completed / realised / returned), monetary analysis is restricted to the USD cohort because the source provides no exchange-rate table, and product-level financial conclusions are excluded because order-level and item-level totals do not reconcile.
+
+### Assignment 02 — Segmentation and prediction
+
+**Question.** What behavioural segments exist among USD customers with completed and paid histories, and how accurately do pre-cutoff features predict repeat purchase over the following six months?
+
+RFM segmentation with K-Means, then a temporally-split repeat-purchase classifier (logistic regression vs random forest). **Test ROC-AUC ≈ 0.51.** The notebook reports this openly as weak discrimination and describes the model as an exploratory ranking exercise, not a deployable retention system.
+
+---
+
+## Why an audit
+
+Across twelve categorical dimensions and four business metrics, **standardised effect sizes all fell below Cohen's medium threshold (0.5)** — no field moved order value, margin or rating.
+
+That result is not a modelling failure; it is the correct answer for this dataset. Six checks establish why:
+
+| Check | Finding |
+|---|---|
+| Annual order volume | Coefficient of variation below 0.005 across five years |
+| Seasonal curve | Identical across years to within 0.6% |
+| Weekday distribution | Range of 0.34% — effectively uniform |
+| Purchase gaps | Skewness 1.60, against 2.5–4.0 for real transactional data |
+| Field construction | `delivery_status` is a hard threshold on lateness; review text draws from 25 fixed strings; rating missingness is determined 1:1 by order status |
+| Geography | Currency is perfectly collinear with country (7 to 7); `state → region` is a hard-coded lookup with zero exceptions |
+
+The dataset is a cross-sectional simulation. Its discount, margin and delivery logic is coherent and analysable. Its customer history is not a process, so longitudinal questions — repeat purchase, churn, CLV — cannot be validated on it.
+
+**This is a finding about the data, not an excuse for a weak model.** The earlier 0.51 is the ceiling the generator imposes, and the audit demonstrates it directly: conditional repeat rates are flat across both prior order count and recency, and the base rate alone (91–96% of previously active customers order again within six months) caps achievable discrimination near 0.5.
+
+The independent audit notebook is **not currently in this repository** — it lives on Kaggle and is linked below.
+
+---
+
+## Reproduction
+
+```bash
+git clone <this-repo>
+cd "E-Commerce Sales Analytics"
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# macOS / Linux
+source .venv/bin/activate
+
+pip install -r Assignment02/CISC7204-Assgn02-MC651373-PreliminaryProjectProposal/requirements.txt
+```
+
+Tested on Python 3.14 with numpy 2.4, pandas 3.0, matplotlib 3.11, seaborn 0.13, scikit-learn 1.9.
+
+Place the five CSVs in the same folder as the notebook you intend to run, then execute top to bottom. Assignment 01 searches for a `Dataset1` folder or its immediate parent; Assignment 02 searches for the supplied CSVs beside the notebook.
+
+Non-interactive verification used in Assignment 02:
+
+```bash
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 \
+  "Assignment02/CISC7204-Assgn02-MC651373-PreliminaryProjectProposal/CISC7204-Assgn02-MC651373-CustomerAnalytics.ipynb"
+```
+
+---
+
+## Credit and scope
+
+Assignments 01 and 02 were completed as a two-person group project for CISC7204 (student IDs MC651373 and MC651762). Both members contributed to the analysis and the written proposals. The data-usability audit described under [Why an audit](#why-an-audit) was conducted separately and is the independent work of the first author.
+
+---
+
+## Links
+
+- Kaggle dataset: <https://www.kaggle.com/datasets/datascikhan/e-commerce-sales-and-customer-analytics>
+- Kaggle audit notebook: _to be added_
+
+## Licence
+
+Code and written analysis in this repository: MIT.
+Dataset: CC0 1.0 Universal (public domain) — see the Kaggle page.
