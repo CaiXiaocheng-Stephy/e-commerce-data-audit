@@ -42,9 +42,11 @@ kaggle datasets download -d datascikhan/e-commerce-sales-and-customer-analytics 
 ```
 Assignment01/     EDA, reconciliation and descriptive analysis
 Assignment02/     RFM segmentation and repeat-purchase prediction
+audit/            Independent data-usability audit of the same dataset
+data/             Downloaded CSVs (git-ignored)
 ```
 
-Each folder contains an executed notebook, the written proposal, and a `requirements.txt`.
+Each assignment folder contains an executed notebook, the written proposal, and a `requirements.txt`. The `audit/` notebook depends only on `pandas`, `numpy`, `matplotlib` and `seaborn`, and resolves the data directory itself.
 
 ### Assignment 01 — Descriptive analysis
 
@@ -131,7 +133,8 @@ Assignments 01 and 02 were completed as a two-person group project for CISC7204 
 ## Links
 
 - Kaggle dataset: <https://www.kaggle.com/datasets/datascikhan/e-commerce-sales-and-customer-analytics>
-- Kaggle audit notebook: _to be added_
+- Audit notebook in this repository: [`audit/ecommerce-data-audit.ipynb`](audit/ecommerce-data-audit.ipynb)
+- Kaggle notebook: <https://www.kaggle.com/code/stephycaixiaocheng/e-commerce-sales-analytics-eda>
 
 ## Licence
 
