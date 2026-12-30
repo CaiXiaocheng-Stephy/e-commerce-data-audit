@@ -3,6 +3,8 @@
 Analysis of a public e-commerce transaction dataset, originally produced for **CISC7204** (Data Science coursework) and later extended into an independent data-usability audit.
 
 > **Note on provenance.** This repository contains two things: the original coursework deliverables (assignments 01–02, completed with a second group member) and, in a separate branch of work, an independent audit of the same dataset. The coursework and the audit reach different conclusions — see [Why an audit](#why-an-audit) below.
+>
+> **Relationship to other repositories.** The assignments also appear in [`data-science-portfolio`](https://github.com/CaiXiaocheng-Stephy/data-science-portfolio), which collects all CISC7204 coursework in one place. This repository is the focused version: the same two assignments, restructured so the delivery record and the data audit sit side by side, with the audit reasoning written out in full. If you are reading one, read this one.
 
 ---
 
@@ -75,7 +77,19 @@ That result is not a modelling failure; it is the correct answer for this datase
 
 The dataset is a cross-sectional simulation. Its discount, margin and delivery logic is coherent and analysable. Its customer history is not a process, so longitudinal questions — repeat purchase, churn, CLV — cannot be validated on it.
 
-**This is a finding about the data, not an excuse for a weak model.** The earlier 0.51 is the ceiling the generator imposes, and the audit demonstrates it directly: conditional repeat rates are flat across both prior order count and recency, and the base rate alone (91–96% of previously active customers order again within six months) caps achievable discrimination near 0.5.
+**This is a finding about the data, not an excuse for a weak model.** The 0.51 is the ceiling the generator imposes. Two properties show it directly.
+
+**The base rate is healthy, not degenerate.** Six-month repeat rates are 29.3%, 37.1% and 29.4% across the three cohorts — an ordinary classification setting, so nothing about class balance limits discrimination.
+
+**Conditional repeat rates are flat across every available pre-cutoff feature.** Using the 2024 H2 cohort (n = 14,047, base rate 37.1%):
+
+| Stratification | Repeat rate across the range | Univariate ROC-AUC |
+|---|---|---|
+| Prior order count, 1 → 8+ | 36.5% → 36.0% | 0.506 |
+| Recency, quartile 1 → 4 | 36.3% → 37.8% | 0.508 |
+| Monetary, quartile 1 → 4 | 36.1% → 36.1% | 0.499 |
+
+No gradient in any direction. There is no signal for a model to find, which is why tuning cannot move the result: the conditional distribution of the outcome given the features is constant.
 
 The independent audit notebook is **not currently in this repository** — it lives on Kaggle and is linked below.
 
