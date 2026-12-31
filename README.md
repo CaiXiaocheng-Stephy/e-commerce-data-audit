@@ -46,7 +46,7 @@ audit/            Independent data-usability audit of the same dataset
 data/             Downloaded CSVs (git-ignored)
 ```
 
-Each assignment folder contains an executed notebook, the written proposal, and a `requirements.txt`. The `audit/` notebook depends only on `pandas`, `numpy`, `matplotlib` and `seaborn`, and resolves the data directory itself.
+Each assignment folder contains an executed notebook and the written proposal; `Assignment02/` additionally ships a `requirements.txt`. The `audit/` notebook depends only on `pandas`, `numpy`, `matplotlib` and `seaborn` (listed in `audit/requirements.txt`), ships with its outputs stored, and resolves the data directory itself (from `/kaggle/input`, `../data/` or `./data/`).
 
 ### Assignment 01 — Descriptive analysis
 
@@ -64,20 +64,20 @@ RFM segmentation with K-Means, then a temporally-split repeat-purchase classifie
 
 ## Why an audit
 
-Across twelve categorical dimensions and four business metrics, **standardised effect sizes all fell below Cohen's medium threshold (0.5)** — no field moved order value, margin or rating.
+Across twelve categorical dimensions and four business metrics, **no dimension clears Cohen's medium threshold (0.5) on order value, discount or rating** — the largest effect there is 0.16. Only `state` (0.687) and `country` (0.635) on profit margin and `customer_segment` (0.416) on rating reach it, and each is traced in the notebook to an artefact (product mix, a derived field) rather than behaviour.
 
 That result is not a modelling failure; it is the correct answer for this dataset. Six checks establish why:
 
 | Check | Finding |
 |---|---|
 | Annual order volume | Coefficient of variation below 0.005 across five years |
-| Seasonal curve | Identical across years to within 0.6% |
+| Seasonal curve | Identical across years to within 0.63% of a year's orders |
 | Weekday distribution | Range of 0.34% — effectively uniform |
 | Purchase gaps | Skewness 1.60, against 2.5–4.0 for real transactional data |
 | Field construction | `delivery_status` is a hard threshold on lateness; review text draws from 25 fixed strings; rating missingness is determined 1:1 by order status |
 | Geography | Currency is perfectly collinear with country (7 to 7); `state → region` is a hard-coded lookup with zero exceptions |
 
-The dataset is a cross-sectional simulation. Its discount, margin and delivery logic is coherent and analysable. Its customer history is not a process, so longitudinal questions — repeat purchase, churn, CLV — cannot be validated on it.
+The dataset is a cross-sectional simulation. Its discount, margin and delivery logic is coherent and analysable. Its customer history has no retail process signature — order counts form a symmetric hump and purchase gaps are bounded and near-uniform — so longitudinal questions such as repeat purchase, churn and CLV cannot be validated on it.
 
 **This is a finding about the data, not an excuse for a weak model.** The 0.51 is the ceiling the generator imposes. Two properties show it directly.
 
@@ -87,13 +87,13 @@ The dataset is a cross-sectional simulation. Its discount, margin and delivery l
 
 | Stratification | Repeat rate across the range | Univariate ROC-AUC |
 |---|---|---|
-| Prior order count, 1 → 8+ | 36.5% → 36.0% | 0.506 |
+| Prior order count, 1 → 5+ | 36.4% → 37.4% | 0.506 |
 | Recency, quartile 1 → 4 | 36.3% → 37.8% | 0.508 |
-| Monetary, quartile 1 → 4 | 36.1% → 36.1% | 0.499 |
+| Monetary, quartile 1 → 4 | 36.1% → 36.0% | 0.499 |
 
 No gradient in any direction. There is no signal for a model to find, which is why tuning cannot move the result: the conditional distribution of the outcome given the features is constant.
 
-The independent audit notebook is **not currently in this repository** — it lives on Kaggle and is linked below.
+Section 4 of the audit notebook (`audit/ecommerce-data-audit.ipynb`) builds these cohorts, plots the flat repeat rates and prints the univariate AUCs; the notebook is also published on Kaggle (link below).
 
 ---
 
@@ -113,13 +113,16 @@ pip install -r Assignment02/CISC7204-Assgn02-MC651373-PreliminaryProjectProposal
 
 Tested on Python 3.14 with numpy 2.4, pandas 3.0, matplotlib 3.11, seaborn 0.13, scikit-learn 1.9.
 
-Place the five CSVs in the same folder as the notebook you intend to run, then execute top to bottom. Assignment 01 searches for a `Dataset1` folder or its immediate parent; Assignment 02 searches for the supplied CSVs beside the notebook.
+Place the five CSVs in `data/` (or beside the notebook you intend to run), then execute top to bottom. Assignment 01 searches for a `Dataset1` folder or its immediate parent; Assignment 02 and the audit notebook search for the CSVs beside the notebook or in `../data/`.
 
 Non-interactive verification used in Assignment 02:
 
 ```bash
 jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 \
   "Assignment02/CISC7204-Assgn02-MC651373-PreliminaryProjectProposal/CISC7204-Assgn02-MC651373-CustomerAnalytics.ipynb"
+
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=1800 \
+  "audit/ecommerce-data-audit.ipynb"
 ```
 
 ---
