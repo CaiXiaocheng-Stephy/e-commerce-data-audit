@@ -64,7 +64,7 @@ RFM segmentation with K-Means, then a temporally-split repeat-purchase classifie
 
 ## Why an audit
 
-Across twelve categorical dimensions and four business metrics, **no dimension clears Cohen's medium threshold (0.5) on order value, discount or rating** — the largest effect there is 0.16. Only `state` (0.687) and `country` (0.635) on profit margin and `customer_segment` (0.416) on rating reach it, and each is traced in the notebook to an artefact (product mix, a derived field) rather than behaviour.
+Across twelve categorical dimensions and four business metrics, **no dimension clears Cohen's medium threshold (0.5) on order value (max 0.17, `state`) or discount rate (max 0.33, `customer_segment`)**. Only `state` (0.687) and `country` (0.635) cross 0.5 at all, both on profit margin (`currency` mirrors `country` because the two are collinear); the notebook traces that margin effect to tax-inclusive arithmetic and product mix rather than geography. On rating, the largest effect is `customer_segment` at 0.416 — below the threshold.
 
 That result is not a modelling failure; it is the correct answer for this dataset. Six checks establish why:
 
@@ -83,7 +83,7 @@ The dataset is a cross-sectional simulation. Its discount, margin and delivery l
 
 **The base rate is healthy, not degenerate.** Six-month repeat rates are 29.3%, 37.1% and 29.4% across the three cohorts — an ordinary classification setting, so nothing about class balance limits discrimination.
 
-**Conditional repeat rates are flat across every available pre-cutoff feature.** Using the 2024 H2 cohort (n = 14,047, base rate 37.1%):
+**Conditional repeat rates are flat across every available pre-cutoff feature.** Using the 2024 H2 cohort (n = 14,047, base rate 37.1%), all 18 pre-cutoff features of the coursework model carry univariate ROC-AUCs between 0.498 and 0.508, and stratified repeat rates stay within 35.9–38.9%:
 
 | Stratification | Repeat rate across the range | Univariate ROC-AUC |
 |---|---|---|
@@ -93,7 +93,7 @@ The dataset is a cross-sectional simulation. Its discount, margin and delivery l
 
 No gradient in any direction. There is no signal for a model to find, which is why tuning cannot move the result: the conditional distribution of the outcome given the features is constant.
 
-Section 4 of the audit notebook (`audit/ecommerce-data-audit.ipynb`) builds these cohorts, plots the flat repeat rates and prints the univariate AUCs; the notebook is also published on Kaggle (link below).
+Section 4 of the audit notebook (`audit/ecommerce-data-audit.ipynb`) builds these cohorts, plots the flat repeat rates, prints the univariate AUCs for the three core features and scores all 18 pre-cutoff features of the prior model; the notebook is also published on Kaggle (link below).
 
 ---
 
